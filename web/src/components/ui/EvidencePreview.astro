@@ -1,0 +1,34 @@
+---
+/** Static preview of the featured journey: five documents converging on one study. */
+import data from '../../data/journeys.json';
+const journey = data.journeys[0];
+const docs = journey.nodes.filter((n) => n.kind === 'document');
+const study = journey.nodes.find((n) => n.kind === 'study')!;
+const rows = docs.map((d, i) => ({ title: d.title, y: 8 + i * 52 }));
+---
+<a class="preview card" href={`/donor-trust-graph/evidence/${journey.id}`}>
+  <span class="preview-head"><strong>{journey.headline}</strong><span>Interactive</span></span>
+  <svg viewBox="0 0 480 268" role="img" aria-label={`${docs.length} documents all lead to one study`}>
+    {rows.map((r) => <path d={`M 190 ${r.y + 20} C 260 ${r.y + 20}, 250 132, 312 132`} fill="none" stroke="#9aa2b1" stroke-width="1.75" />)}
+    <path d="M 312 132 l -9 -5 v 10 z" fill="#6b7385" />
+    {rows.map((r) => (
+      <g>
+        <rect x="4" y={r.y} width="186" height="40" rx="8" fill="#fff" stroke="#c9ced8" />
+        <rect x="4" y={r.y} width="5" height="40" rx="2" fill="#2a6fd6" />
+        <text x="20" y={r.y + 25} font-size="14" font-weight="500" fill="#131722">{r.title}</text>
+      </g>
+    ))}
+    <rect x="314" y="82" width="162" height="100" rx="12" fill="#f4ecfb" stroke="#8b3fc7" stroke-width="1.75" />
+    <text x="395" y="122" text-anchor="middle" font-size="30" font-weight="700" fill="#131722">1 study</text>
+    <text x="395" y="148" text-anchor="middle" font-size="13" fill="#4a5263">{study.meta}</text>
+  </svg>
+  <span class="preview-foot">Open the evidence →</span>
+</a>
+<style>
+  .preview { display: block; padding: 1rem 1.25rem; color: var(--ink); text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+  .preview:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -12px rgb(19 23 34 / 0.22); }
+  .preview-head { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
+  .preview-head span { font-size: 0.75rem; font-weight: 600; background: var(--warm-wash); color: #8f3708; border-radius: 999px; padding: 0.1rem 0.6rem; }
+  svg { display: block; width: 100%; height: auto; }
+  .preview-foot { display: block; margin-top: 0.75rem; color: var(--primary); font-weight: 600; }
+</style>

@@ -1,0 +1,53 @@
+---
+/** Three ways into the journey, each with a small picture of the point. */
+import data from '../../data/journeys.json';
+const journey = data.journeys[0];
+const href = (step: number) => `/donor-trust-graph/evidence/${journey.id}?step=${step}`;
+const [count, affiliation, version] = journey.implications;
+---
+<ul class="insights">
+  <li><a class="card" href={href(count.step)}>
+    <svg viewBox="0 0 260 112" role="img" aria-label="Five documents lead to one study">
+      {[10, 33, 56, 79, 102].map((cy) => <path d={`M 62 ${cy} C 120 ${cy}, 130 56, 182 56`} fill="none" stroke="#9aa2b1" stroke-width="1.5" />)}
+      {[10, 33, 56, 79, 102].map((cy) => <rect x="40" y={cy - 8} width="22" height="16" rx="3" fill="#2a6fd6" />)}
+      <circle cx="204" cy="56" r="24" fill="#8b3fc7" /><text x="204" y="63" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">1</text>
+    </svg>
+    <h3>{count.title}</h3><p>{count.text}</p><span>See the chain →</span>
+  </a></li>
+  <li><a class="card" href={href(affiliation.step)}>
+    <svg viewBox="0 0 260 112" role="img" aria-label="An author co-wrote the study and co-founded the organisation it studied">
+      <path d="M 130 30 L 62 80 M 130 30 L 198 80 M 100 84 L 160 84" fill="none" stroke="#9aa2b1" stroke-width="1.5" />
+      <circle cx="130" cy="24" r="18" fill="#008a5e" /><text x="130" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">PN</text>
+      <rect x="24" y="72" width="76" height="26" rx="6" fill="#8b3fc7" /><text x="62" y="89" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Study</text>
+      <rect x="160" y="72" width="92" height="26" rx="6" fill="#d03b6a" /><text x="206" y="89" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">GiveDirectly</text>
+    </svg>
+    <h3>{affiliation.title}</h3><p>{affiliation.text}</p><span>See who wrote it →</span>
+  </a></li>
+  <li><a class="card" href={href(version.step)}>
+    <svg viewBox="0 0 260 112" role="img" aria-label={`Abstracts by version: ${journey.headline_figures.map((f) => `${f.label}, ${f.value}`).join('; ')}. 2026 correction: ${journey.correction_figures.map((f) => `${f.label} ${f.changed ? `changed from ${f.before} to ${f.after}` : `unchanged at ${f.after}`}`).join('; ')}`}>
+      {journey.headline_figures.map((f, i) => (
+        <g>
+          <text x={43 + i * 87} y="20" text-anchor="middle" font-size="18" font-weight="700" fill="#131722">{f.value}</text>
+          <text x={43 + i * 87} y="35" text-anchor="middle" font-size="11" fill="#4a5263">{f.label}</text>
+        </g>
+      ))}
+      <line x1="0" y1="46" x2="260" y2="46" stroke="#c9ced8" />
+      <text x="0" y="63" font-size="11" font-weight="600" fill="#8a4c00">2026 correction</text>
+      {journey.correction_figures.map((f, i) => (
+        <g>
+          <text x="0" y={84 + i * 22} font-size="12" fill="#131722">{f.label.replace(' multiplier', '')}</text>
+          <text x="260" y={84 + i * 22} text-anchor="end" font-size="12" font-weight={f.changed ? 700 : 400} fill="#131722">{f.changed ? `${f.before} → ${f.after}` : `${f.after}, unchanged`}</text>
+        </g>
+      ))}
+    </svg>
+    <h3>{version.title}</h3><p>{version.text}</p><span>Compare the versions →</span>
+  </a></li>
+</ul>
+<style>
+  .insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  a { display: flex; flex-direction: column; height: 100%; padding: 1.25rem; color: var(--ink); text-decoration: none; transition: transform 0.2s, border-color 0.2s; }
+  a:hover { transform: translateY(-2px); border-color: var(--primary); }
+  svg { width: 100%; height: 7rem; margin-bottom: 1rem; }
+  p { font-size: 0.95rem; color: var(--ink-soft); flex: 1; }
+  span { color: var(--primary); font-weight: 600; font-size: 0.95rem; }
+</style>

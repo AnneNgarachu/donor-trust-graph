@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EvidenceExplorer from '../../../components/evidence/EvidenceExplorer';
+import data from '../../../data/journeys.json';
+import type { Journey, Source } from '../../../components/evidence/types';
+
+export function getStaticPaths() {
+  return data.journeys.map((journey) => ({ params: { journey: journey.id }, props: { id: journey.id } }));
+}
+const journey = data.journeys.find((j) => j.id === Astro.props.id) as Journey;
+const sources = data.sources as Source[];
+---
+<Base title={`${journey.headline} · Evidence Explorer`} description={journey.summary} current="evidence">
+  <div class="band">
+    <div class="wrap head">
+      <p class="kicker">Evidence Explorer</p>
+      <h1>{journey.title}</h1>
+    </div>
+    <div class="wrap explorer-holder">
+      <EvidenceExplorer journey={journey} sources={sources} client:load />
+    </div>
+  </div>
+
+  <section class="wrap section" aria-label="About this evidence">
+    <details class="panel-details">
+      <summary>What this does and does not show</summary>
+      <div>
+        <ul>{journey.qualifications.map((q) => <li>{q}</li>)}</ul>
+        <p>{journey.review_status}. Quotations were checked against the source text on 27 December 2026.</p>
+      </div>
+    </details>
+    <details class="panel-details">
+      <summary>All {sources.length} sources</summary>
+      <div><ol>{sources.map((s) => <li><a href={s.url} rel="noreferrer">{s.title}</a></li>)}</ol></div>
+    </details>
+    <p class="onward">Next: <a href="/donor-trust-graph">see how this fits the wider project</a></p>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: 0.9rem 0.75rem; }
+  .head h1 { font-size: clamp(1.9rem, 3vw, 2.4rem); margin-bottom: 0.25rem; }
+  .head .kicker { margin-bottom: 0.15rem; }
+  .explorer-holder { padding-bottom: 2rem; }
+  .onward { margin-top: 1.5rem; }
+</style>

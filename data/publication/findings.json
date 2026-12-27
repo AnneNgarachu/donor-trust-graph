@@ -1,0 +1,99 @@
+{
+  "datasets": [
+    "public-research"
+  ],
+  "review_status": "Proposed interventions, AI-assisted; approved for publication by the author",
+  "findings": [
+    {
+      "id": "positioning",
+      "dimension": "Accuracy",
+      "title": "Keep organisational positioning current",
+      "observation": "GiveWell listed GiveDirectly as a Top Charity until August 2022, when it changed its criteria. GiveDirectly is not on the current list.",
+      "sources": [
+        "givewell-2022",
+        "givewell-impact"
+      ],
+      "confidence": "Based on GiveWell's own announcement and impact page.",
+      "limitations": "The change in criteria was not presented as a negative verdict on GiveDirectly. No assistant answer is reproduced here, and no check of GiveDirectly's own pages was made. GiveDirectly's internal systems have not been assessed, so some of this may already be in place.",
+      "implication": "A statement that was accurate before August 2022 is out of date now, wherever a donor or an assistant might still find it.",
+      "action": "Run a recurring audit of evaluator classifications, third-party descriptions and AI-generated answers about the organisation, dating each statement and logging what needs correcting.",
+      "owner": "Marketing and communications lead",
+      "measure": "Share of audited statements that are current and dated, and time taken to act on an outdated one. No baseline has been measured.",
+      "ai_observation": {
+        "dataset": "assessment-notes",
+        "release": "approved",
+        "text": "Observed in three individual responses from Anthropic's claude-sonnet-5 (two exploratory, one formal, the formal one cut off at the output limit): the old status presented as current. This does not show how often it happens."
+      }
+    },
+    {
+      "id": "count-studies",
+      "dimension": "Evidence",
+      "title": "Count studies, not links",
+      "observation": "Five public documents about one well-known result all report on the same randomised trial.",
+      "journey": "one-study",
+      "step": 1,
+      "sources": [
+        "publisher",
+        "registry",
+        "draft2019",
+        "draft2021",
+        "note"
+      ],
+      "confidence": "High for the documents examined: the trial ID, authors and villages can be checked against each other.",
+      "limitations": "One trial only. It says nothing about how many studies support cash transfers overall, or how often assistants count this way. GiveDirectly's internal systems have not been assessed, so some of this may already be in place.",
+      "implication": "A list of links can look like broader corroboration than it is.",
+      "action": "Set up a structured evidence register that connects each claim to its originating study, the publications that support it and any corrections.",
+      "owner": "Research or evidence lead, with content",
+      "measure": "Share of donor-facing evidence claims linked to a register entry that names the originating study. No baseline has been measured."
+    },
+    {
+      "id": "affiliation",
+      "dimension": "Evidence",
+      "title": "Keep the affiliation next to the evidence",
+      "observation": "The published article discloses that one of its authors co-founded and, at the time of publication, chaired GiveDirectly, the organisation whose transfers were studied.",
+      "journey": "one-study",
+      "step": 2,
+      "sources": [
+        "publisher"
+      ],
+      "confidence": "High: it is stated in the article's author footnote.",
+      "limitations": "Disclosure is good practice and is not evidence that the findings are wrong. Effects on donor trust have not been tested. GiveDirectly's internal systems have not been assessed, so some of this may already be in place.",
+      "implication": "Describing the work as independent without qualification leaves out something a careful donor can find.",
+      "action": "Make material researcher affiliations accessible beside the evidence claim, especially where the research is described as independent.",
+      "owner": "Communications lead, with research review",
+      "measure": "Share of claims citing affiliated research that show or link the affiliation. No baseline has been measured."
+    },
+    {
+      "id": "version",
+      "dimension": "Accuracy",
+      "title": "Quote a figure with its version",
+      "observation": "Draft abstracts give 2.7 and 2.4 and the article's abstract gives 2.5. A November 2026 correction keeps the expenditure multiplier at 2.58, lowers the income multiplier from 2.47 to 2.30, gives their average as 2.44 (previously 2.52) and reports less precision.",
+      "journey": "one-study",
+      "step": 3,
+      "sources": [
+        "draft2019",
+        "draft2021",
+        "publisher",
+        "correction"
+      ],
+      "confidence": "High for the figures, which were read from the documents. The authors state their substantive findings are unchanged.",
+      "limitations": "A difference between drafts and publication is ordinary research practice, not an error. The correction's listed changes do not include the abstract's 2.5. No assistant answer is assessed here. GiveDirectly's internal systems have not been assessed, so some of this may already be in place.",
+      "implication": "An undated multiplier can be out of step with the current record.",
+      "action": "Keep evidence under version control, and review frequently cited research figures on a set schedule and whenever a correction appears.",
+      "owner": "Research or evidence lead, with marketing",
+      "measure": "Share of frequently cited figures with a recorded source version and a review within the schedule. No baseline has been measured."
+    }
+  ],
+  "sources": [
+    {
+      "id": "givewell-2022",
+      "title": "GiveWell (2022), Changes to our top charity criteria",
+      "url": "https://blog.givewell.org/2022/08/17/changes-to-top-charity-criteria/"
+    },
+    {
+      "id": "givewell-impact",
+      "title": "GiveWell, impact page (updated August 2026)",
+      "url": "https://www.givewell.org/about/impact"
+    }
+  ]
+}

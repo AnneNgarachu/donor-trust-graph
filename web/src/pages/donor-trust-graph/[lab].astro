@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/lab.json';
+import project from '../../data/project.json';
+
+// The release data may hold no items, so their shape is declared here.
+interface Item {
+  issue: string; stages: string[]; facts: string[]; observed: string; assessment: string;
+  implication: string; limitations: string; references: { title: string; url: string }[];
+  model: string; records: { batch: string; question: string; completion: string }[];
+}
+const items = data.items as Item[];
+
+// The page exists only when at least one assessment is released.
+export function getStaticPaths() {
+  return data.items.length ? [{ params: { lab: 'experiments' } }] : [];
+}
+const question = (stage: string) => project.project.prompts.find((p) => p.stage === stage)!.text;
+---
+<Base title="Experiment Lab · The Donor Trust Graph" description="Assessments of AI answers, checked against primary sources." current="experiments">
+  <section class="wrap head">
+    <p class="kicker">Experiment Lab</p>
+    <h1>Testing AI answers against primary evidence</h1>
+    <p class="lede">Each assessment sets a donor’s question against facts established from primary sources. Answers are described, not reproduced.</p>
+    <p class="status">{data.preview && <strong>{data.preview}: not approved for publication. </strong>}{data.review_status}</p>
+  </section>
+  <section class="wrap section" aria-label="Assessments">
+    {items.map((item) => (
+      <article class="card item">
+        <p class="meta">{item.stages.join(' · ')}</p>
+        <h2>{item.issue}</h2>
+        <p class="verdict"><strong>Assessment:</strong> {item.assessment}</p>
+        <div class="cols">
+          <div>
+            <h3>What was observed</h3>
+            <p>{item.observed}</p>
+            <p class="note">{item.model}.</p>
+            <table>
+              <thead><tr><th scope="col">Record</th><th scope="col">Question</th><th scope="col">Completeness</th></tr></thead>
+              <tbody>{item.records.map((r) => <tr><th scope="row">{r.batch}</th><td>{r.question}</td><td>{r.completion}</td></tr>)}</tbody>
+            </table>
+            <h3>Established facts</h3>
+            <ul>{item.facts.map((f) => <li>{f}</li>)}</ul>
+            <h3>Verification references</h3>
+            <p class="note">Added by the researcher. These are not citations given by the assistant.</p>
+            <ul>{item.references.map((r) => <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a></li>)}</ul>
+          </div>
+          <div>
+            <h3>Potential implication for GiveDirectly</h3>
+            <p>{item.implication}</p>
+            <h3>Limitations</h3>
+            <p>{item.limitations}</p>
+          </div>
+        </div>
+        <details>
+          <summary>The donor questions asked</summary>
+          <ul>{item.stages.map((s) => <li><strong>{s}.</strong> {question(s)}</li>)}</ul>
+        </details>
+      </article>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: 2rem 0; }
+  .status, .note { font-size: 0.85rem; color: var(--ink-soft); }
+  .item { padding: 1.5rem; }
+  .item + .item { margin-top: 1.25rem; }
+  .meta { font-size: 0.85rem; font-weight: 600; color: var(--warm); margin-bottom: 0.25rem; }
+  .verdict { background: var(--warm-wash); border-radius: 8px; padding: 0.6rem 0.9rem; max-width: none; }
+  .cols { display: grid; gap: 1.5rem; }
+  @media (min-width: 52rem) { .cols { grid-template-columns: 1.3fr 1fr; gap: 2rem; } }
+  h3 { font-size: 0.9rem; color: var(--ink-soft); margin: 0.75rem 0 0.25rem; }
+  summary { cursor: pointer; min-height: 1.75rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 0.75rem; }
+  th, td { text-align: left; padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+</style>

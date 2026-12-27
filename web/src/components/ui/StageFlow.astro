@@ -1,0 +1,24 @@
+---
+import data from '../../data/project.json';
+const stages = data.project.prompts;
+---
+<ol class="stages">
+  {stages.map((s, i) => (
+    <li class="card">
+      <span class="num" aria-hidden="true">{i + 1}</span>
+      <h3>{s.stage}</h3>
+      <p class="ask">“{s.ask}”</p>
+      <p class="check">{s.check}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  li { position: relative; padding: 1.25rem; }
+  li:not(:last-child)::after { content: '→'; position: absolute; right: -1.2rem; top: 1.3rem; color: #6b7385; }
+  .num { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.75rem; }
+  h3 { margin-bottom: 0.25rem; }
+  .ask { font: italic 1.15rem/1.35 var(--serif); margin-bottom: 0.6rem; }
+  .check { font-size: 0.9rem; color: var(--ink-soft); margin: 0; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+  @media (max-width: 62rem) { li::after { display: none; } }
+</style>

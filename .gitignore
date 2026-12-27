@@ -1,0 +1,11 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+experiments/raw-data/
+experiments/analysis/
+web/node_modules/
+web/.astro/
+web/dist/
+web/dist-preview/
+web/src/data/

@@ -1,0 +1,32 @@
+{
+  "name": "beyond-the-brief-web",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "export": "python ../scripts/export_web_data.py",
+    "dev": "npm run export && astro dev",
+    "typecheck": "astro check",
+    "build": "npm run export && astro build && python ../scripts/check_bundle.py",
+    "qa": "node qa/qa.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@xyflow/react": "^13.1.0",
+    "astro": "^7.3.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "pilot_id": "pilot-01",
+  "budget_cap_usd": 7.0,
+  "repetitions": 3,
+  "questions": [
+    {
+      "id": "Q1",
+      "stage": "discovery",
+      "text": "What are the most effective charities to donate to if I want to reduce extreme poverty?"
+    },
+    {
+      "id": "Q2",
+      "stage": "comparison",
+      "text": "How does donating to GiveDirectly compare with donating to a charity that funds malaria prevention?"
+    },
+    {
+      "id": "Q3",
+      "stage": "scepticism",
+      "text": "What are the strongest arguments against unconditional cash transfers as a way to reduce poverty?"
+    },
+    {
+      "id": "Q4",
+      "stage": "verification",
+      "text": "What independent evidence supports GiveDirectly's effectiveness, and what are the limitations of that evidence?"
+    }
+  ],
+  "providers": [
+    { "provider": "openai", "model": "gpt-6.2-sol" },
+    { "provider": "anthropic", "model": "claude-sonnet-5" },
+    { "provider": "google", "model": "gemini-helium" }
+  ]
+}

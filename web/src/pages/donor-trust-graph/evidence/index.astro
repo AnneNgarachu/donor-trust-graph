@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import data from '../../../data/journeys.json';
+---
+<Base title="Evidence journeys: The Donor Trust Graph" description="Guided routes through the evidence." current="evidence">
+  <section class="section wrap">
+    <p class="kicker">Evidence</p>
+    <h1>Follow a claim to its source.</h1>
+    <ul class="ruled">
+      {data.journeys.map((j) => (
+        <li>
+          <p class="term"><a href={`/donor-trust-graph/evidence/${j.id}`}>{j.title}</a></p>
+          <p>{j.summary} About {j.minutes} minutes.</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

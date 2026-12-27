@@ -1,0 +1,362 @@
+{
+  "journeys": [
+    {
+      "id": "one-study",
+      "datasets": [
+        "public-research"
+      ],
+      "review_status": "AI-assisted; approved for publication by the author",
+      "title": "Five documents, how many studies?",
+      "question": "If five documents support a claim about cash transfers, is that five pieces of evidence?",
+      "summary": "Follow five documents back to where they come from, then see who wrote the study and how its headline number has changed.",
+      "minutes": 3,
+      "nodes": [
+        {
+          "id": "publisher",
+          "step": 1,
+          "kind": "document",
+          "label": "primary source",
+          "x": 0,
+          "y": 0,
+          "title": "Journal article",
+          "meta": "Econometrica, Nov 2022",
+          "detail": "The version of record: Econometrica 90(6), 2603–2643, by Egger, Haushofer, Miguel, Niehaus and Walker.",
+          "quote": "We estimate a local transfer multiplier of 2.5.",
+          "source": "publisher"
+        },
+        {
+          "id": "registry",
+          "step": 1,
+          "kind": "document",
+          "label": "primary source",
+          "x": 0,
+          "y": 108,
+          "title": "Trial registration",
+          "meta": "AEA RCT Registry, trial 505",
+          "detail": "The public registration of the trial. The published article cites it by its ID, AEARCTR-0000505.",
+          "quote": "General Equilibrium Effects of Cash Transfers in Kenya",
+          "source": "registry"
+        },
+        {
+          "id": "draft2019",
+          "step": 1,
+          "kind": "document",
+          "label": "primary source",
+          "x": 0,
+          "y": 216,
+          "title": "Draft, December 2019",
+          "meta": "Hosted by a co-author",
+          "detail": "An earlier draft of the article, on co-author Edward Miguel's university page.",
+          "quote": "We estimate a local fiscal multiplier of 2.7.",
+          "source": "draft2019"
+        },
+        {
+          "id": "draft2021",
+          "step": 1,
+          "kind": "document",
+          "label": "primary source",
+          "x": 0,
+          "y": 324,
+          "title": "Draft, September 2021",
+          "meta": "Hosted by a co-author",
+          "detail": "A later draft of the same article, on the same university page.",
+          "quote": "We estimate a local transfer multiplier of 2.4.",
+          "source": "draft2021"
+        },
+        {
+          "id": "note",
+          "step": 1,
+          "kind": "document",
+          "label": "primary source",
+          "x": 0,
+          "y": 432,
+          "title": "Note for GiveWell",
+          "meta": "October 2018",
+          "detail": "A research note written for the charity evaluator GiveWell by four of the article's five authors, about the same trial.",
+          "quote": "This study is registered in the AEA Trial Registry as AEARCTR-0000505",
+          "source": "note"
+        },
+        {
+          "id": "study",
+          "step": 1,
+          "kind": "study",
+          "label": "our judgement",
+          "x": 390,
+          "y": 216,
+          "title": "One randomised trial",
+          "meta": "653 villages, rural Kenya",
+          "detail": "All five documents report on the same trial of unconditional cash transfers. They are five views of one piece of evidence. That does not make the study weak; it means the number of links is not the number of studies.",
+          "quote": "We provided one-time cash transfers of about USD 1000 to over 10,500 poor households across 653 randomized villages in rural Kenya.",
+          "source": "draft2021"
+        },
+        {
+          "id": "author",
+          "step": 2,
+          "kind": "person",
+          "label": "primary source",
+          "x": 760,
+          "y": 50,
+          "title": "Paul Niehaus",
+          "meta": "Co-author",
+          "detail": "The published article states the author's role at the organisation whose programme was studied. Disclosure is good practice; it is not evidence that the findings are wrong.",
+          "quote": "Niehaus is a co-founder, former president (2012–2017), and chairman of the board of GiveDirectly.",
+          "source": "publisher"
+        },
+        {
+          "id": "ngo",
+          "step": 2,
+          "kind": "organisation",
+          "label": "primary source",
+          "x": 760,
+          "y": 310,
+          "title": "GiveDirectly",
+          "meta": "Delivered the transfers",
+          "detail": "The non-profit whose cash transfers the trial studied.",
+          "quote": "unconditional cash transfers to poor households in rural Kenya delivered by the NGO GiveDirectly",
+          "source": "note"
+        },
+        {
+          "id": "correction",
+          "step": 3,
+          "kind": "correction",
+          "label": "primary source",
+          "x": 390,
+          "y": 432,
+          "title": "Published correction",
+          "meta": "Econometrica, Nov 2026",
+          "detail": "The authors corrected coding errors. In the corrected table the expenditure multiplier is unchanged at 2.58 and the income multiplier is 2.30 (previously 2.47). Their average is 2.44 (previously 2.52). The estimates are less precise than first reported. The authors state that the substantive findings are unchanged.",
+          "quote": "The substantive findings of the original published article remain unchanged.",
+          "source": "correction"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-publisher",
+          "from": "publisher",
+          "to": "study",
+          "step": 1,
+          "label": "version of record",
+          "explain": "The journal article is the peer-reviewed report of the trial."
+        },
+        {
+          "id": "e-registry",
+          "from": "registry",
+          "to": "study",
+          "step": 1,
+          "label": "registers",
+          "explain": "The registration and the article carry the same trial ID."
+        },
+        {
+          "id": "e-2019",
+          "from": "draft2019",
+          "to": "study",
+          "step": 1,
+          "label": "earlier draft",
+          "explain": "Same title and authors as the article; its abstract gives a different multiplier."
+        },
+        {
+          "id": "e-2021",
+          "from": "draft2021",
+          "to": "study",
+          "step": 1,
+          "label": "later draft",
+          "explain": "Same title and authors as the article; its abstract gives a different multiplier."
+        },
+        {
+          "id": "e-note",
+          "from": "note",
+          "to": "study",
+          "step": 1,
+          "label": "reports on",
+          "explain": "Cites the same trial ID and describes the same 653 villages."
+        },
+        {
+          "id": "e-author",
+          "from": "author",
+          "to": "study",
+          "step": 2,
+          "label": "co-authored",
+          "explain": "Niehaus is one of the five authors."
+        },
+        {
+          "id": "e-ngo",
+          "from": "author",
+          "to": "ngo",
+          "step": 2,
+          "label": "co-founded",
+          "explain": "Stated in the article's author footnote."
+        },
+        {
+          "id": "e-delivered",
+          "from": "ngo",
+          "to": "study",
+          "step": 2,
+          "label": "delivered cash",
+          "explain": "The trial evaluates transfers GiveDirectly delivered."
+        },
+        {
+          "id": "e-correction",
+          "from": "correction",
+          "to": "study",
+          "step": 3,
+          "label": "corrects",
+          "explain": "The correction lowers the income multiplier and the precision of the estimates. The expenditure multiplier is unchanged."
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "One study",
+          "takeaway": "Five documents, but only one study.",
+          "text": "A journal article, a registration, two drafts and a note all trace to one randomised trial.",
+          "focus": [
+            "publisher",
+            "registry",
+            "draft2019",
+            "draft2021",
+            "note",
+            "study"
+          ],
+          "evidence": "study"
+        },
+        {
+          "number": 2,
+          "title": "Researcher affiliations",
+          "takeaway": "One author co-founded the organisation studied.",
+          "text": "The article discloses this itself. A summary that drops it loses something a careful donor can find.",
+          "focus": [
+            "author",
+            "ngo",
+            "study"
+          ],
+          "evidence": "author"
+        },
+        {
+          "number": 3,
+          "title": "Evidence accuracy",
+          "takeaway": "The headline figure depends on the version.",
+          "text": "Draft abstracts say 2.7 and 2.4; the article says 2.5. The 2026 correction leaves the expenditure multiplier unchanged, lowers the income multiplier and reduces precision.",
+          "focus": [
+            "draft2019",
+            "draft2021",
+            "publisher",
+            "correction",
+            "study"
+          ],
+          "evidence": "correction"
+        },
+        {
+          "number": 4,
+          "title": "What it means",
+          "takeaway": "Count studies, show affiliations, date your figures.",
+          "text": "Three habits for anyone who communicates this evidence. They are our judgement, not measured effects.",
+          "focus": [
+            "study",
+            "author",
+            "ngo",
+            "correction",
+            "publisher",
+            "registry",
+            "draft2019",
+            "draft2021",
+            "note"
+          ],
+          "evidence": "study"
+        }
+      ],
+      "implications": [
+        {
+          "title": "Count studies, not links",
+          "text": "Before saying a finding is corroborated, check whether the sources share one origin.",
+          "step": 1
+        },
+        {
+          "title": "Keep the affiliation next to the evidence",
+          "text": "The article discloses it. Summaries that drop it, or call the work fully independent, lose something a careful donor can find.",
+          "step": 2
+        },
+        {
+          "title": "Quote a figure with its version",
+          "text": "Anyone repeating the multiplier should know a correction exists and what it changed.",
+          "step": 3
+        }
+      ],
+      "qualifications": [
+        "These implications are our judgement from public documents. Their effect on donors has not been tested.",
+        "This journey looks at one trial. It is not a review of all the evidence on cash transfers.",
+        "Nothing here suggests misconduct by any author or organisation."
+      ],
+      "headline": "Five documents, one study",
+      "central_insight": "Five links can look like five pieces of evidence. All five here report on the same trial.",
+      "headline_figures": [
+        {
+          "node": "draft2019",
+          "label": "Draft 2019",
+          "value": 2.7
+        },
+        {
+          "node": "draft2021",
+          "label": "Draft 2021",
+          "value": 2.4
+        },
+        {
+          "node": "publisher",
+          "label": "Article 2022",
+          "value": 2.5
+        }
+      ],
+      "correction_figures": [
+        {
+          "label": "Expenditure multiplier",
+          "before": "2.58",
+          "after": "2.58",
+          "changed": false
+        },
+        {
+          "label": "Income multiplier",
+          "before": "2.47",
+          "after": "2.30",
+          "changed": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "publisher",
+      "title": "Egger et al. (2022), General Equilibrium Effects of Cash Transfers, Econometrica",
+      "url": "https://www.econometricsociety.org/publications/econometrica/browse/2022/11/01/General-Equilibrium-Effects-of-Cash-Transfers-Experimental-Evidence-From-Kenya/file/ecta200500.pdf",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "registry",
+      "title": "AEA RCT Registry, trial 505",
+      "url": "https://www.socialscienceregistry.org/trials/505",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "draft2019",
+      "title": "Egger et al., draft of 18 December 2019",
+      "url": "https://emiguel.econ.berkeley.edu/assets/miguel_research/88/GE-Paper_2019-12-18.pdf",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "draft2021",
+      "title": "Egger et al., draft of 9 September 2021",
+      "url": "https://emiguel.econ.berkeley.edu/wordpress/wp-content/uploads/2021/10/GE-Paper-ECMA_Main-Text_2021-09.pdf",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "note",
+      "title": "Haushofer, Miguel, Niehaus and Walker (2018), Note for GiveWell",
+      "url": "https://files.givewell.org/files/DWDA%202009/GiveDirectly/Haushofer_General_Equilibrium_Effects_Note.pdf",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "correction",
+      "title": "Egger et al. (2026), Correction, Econometrica",
+      "url": "https://www.econometricsociety.org/publications/econometrica/2026/11/01/Correction-to-General-Equilibrium-Effects-of-Cash-Transfers-Experimental-Evidence-From-Kenya-by-Dennis-Egger-Johannes-Haushofer-Edward-Miguel-Paul-Niehaus-and-Michael-Walker",
+      "accessed": "2026-12-27"
+    }
+  ]
+}

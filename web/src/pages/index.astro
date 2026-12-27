@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import EvidencePreview from '../components/ui/EvidencePreview.astro';
+import data from '../data/project.json';
+const { project } = data;
+const principles = [
+  ['Hypothesis-led research', 'Hypotheses are written down before anything is built.'],
+  ['Challenge assumptions', 'Inconclusive and contrary results are reported.'],
+  ['Trace the evidence', 'Claims lead back to sources you can open.'],
+  ['Research transparency', 'Review status and gaps stay visible.'],
+];
+---
+<Base title="Beyond the Brief: research intelligence you can inspect" description="An independent research initiative. Project 001: The Donor Trust Graph.">
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">An independent research initiative</p>
+      <h1>Follow the evidence. Question the answer.</h1>
+      <p class="lede">Beyond the Brief takes one practical question at a time and makes the evidence behind the answer explorable.</p>
+      <p class="project"><strong>Project {project.number}: {project.title}.</strong> {project.summary}</p>
+      <div class="actions">
+        <a class="button" href="/donor-trust-graph">Open the project</a>
+        <a class="button quiet" href="/donor-trust-graph/evidence/one-study">Explore the evidence</a>
+      </div>
+    </div>
+    <EvidencePreview />
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <h2 class="section-head">Our research approach</h2>
+      <ul class="principles">
+        {principles.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; gap: 2.5rem; align-items: center; padding-block: 3rem; }
+  @media (min-width: 62rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
+  .project { border-left: 3px solid var(--warm); padding-left: 1rem; margin-block: 1.5rem; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+  .principles li { border-top: 3px solid var(--ink); padding-top: 0.75rem; }
+  .principles p { color: var(--ink-soft); margin: 0; font-size: 0.95rem; }
+</style>

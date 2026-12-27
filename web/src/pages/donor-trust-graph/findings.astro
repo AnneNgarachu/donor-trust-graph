@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import Dimensions from '../../components/ui/Dimensions.astro';
+import data from '../../data/findings.json';
+import journeys from '../../data/journeys.json';
+interface Finding {
+  id: string; dimension: string; title: string; observation: string; sources: string[];
+  confidence: string; limitations: string; implication: string; action: string; owner: string;
+  measure: string; journey?: string; step?: number; ai_observation?: string;
+}
+const findings = data.findings as Finding[];
+const source = (id: string) => [...journeys.sources, ...data.sources].find((s) => s.id === id)!;
+---
+<Base title="Strategic Findings · The Donor Trust Graph" description="Observations from public research, what they could mean and proposed actions." current="findings">
+  <section class="wrap head">
+    <p class="kicker">Strategic Findings</p>
+    <h1>What a growth or marketing lead could act on</h1>
+    <p class="lede">{data.findings.length} observations from public research, each with a proposed action. They are about how evidence is communicated. No donor behaviour or business result has been measured. These are proposed interventions: GiveDirectly’s existing internal systems have not been assessed.</p>
+    <p class="status">{data.review_status}</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="dim-h">
+    <h2 id="dim-h" class="visually-hidden">What can be answered so far</h2>
+    <Dimensions status />
+  </section>
+
+  <section class="wrap section" aria-label="Findings">
+    {findings.map((f, i) => (
+      <article class="card finding" id={f.id}>
+        <header>
+          <p class="meta">Finding {i + 1} · {f.dimension}</p>
+          <h2>{f.title}</h2>
+        </header>
+        <div class="cols">
+          <div>
+            <h3>Observation</h3>
+            <p>{f.observation}</p>
+            <h3>Supporting evidence</h3>
+            {f.journey && <p><a href={`/donor-trust-graph/evidence/${f.journey}?step=${f.step}`}>Open this in the Evidence Explorer</a></p>}
+            <details>
+              <summary>{f.sources.length} {f.sources.length === 1 ? 'source' : 'sources'}</summary>
+              <ul>{f.sources.map((id) => <li><a href={source(id).url} target="_blank" rel="noopener noreferrer">{source(id).title}</a></li>)}</ul>
+            </details>
+            {f.ai_observation && (<><h3>Observed in AI answers</h3><p>{f.ai_observation}</p></>)}
+            <h3>Confidence and limitations</h3>
+            <p>{f.confidence} {f.limitations}</p>
+          </div>
+          <div class="propose">
+            <p class="tag">Proposed intervention</p>
+            <h3>Strategic implication</h3>
+            <p>{f.implication}</p>
+            <h3>Recommended action</h3>
+            <p>{f.action}</p>
+            <h3>Proposed owner</h3>
+            <p>{f.owner}</p>
+            <h3>Success measure</h3>
+            <p>{f.measure}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="band" aria-labelledby="hyp-h">
+    <div class="wrap section">
+      <h2 id="hyp-h">Hypotheses are separate from these findings</h2>
+      <p>The observations above come from public documents. The five research hypotheses are about AI answers, and none is reported as supported or rejected in this release.</p>
+      <p><a href="/donor-trust-graph/method#hypotheses">Read the research hypotheses</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: 2rem 1.25rem; }
+  .status { font-size: 0.85rem; color: var(--ink-soft); }
+  .finding { padding: 1.5rem; }
+  .finding + .finding { margin-top: 1.25rem; }
+  .meta { font-size: 0.85rem; font-weight: 600; color: var(--warm); margin-bottom: 0.25rem; }
+  .cols { display: grid; gap: 1.5rem; }
+  @media (min-width: 52rem) { .cols { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  .cols h3 { font-size: 0.875rem; color: var(--ink-soft); margin: 1rem 0 0.15rem; }
+  .cols h3:first-of-type { margin-top: 0; }
+  .cols p { margin-bottom: 0.4rem; }
+  summary { cursor: pointer; font-size: 0.95rem; min-height: 1.75rem; }
+  li { font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .propose { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; }
+  .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; color: #8f3708; border: 1px dashed var(--warm); border-radius: 999px; padding: 0 0.6rem; }
+</style>

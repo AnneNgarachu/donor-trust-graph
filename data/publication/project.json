@@ -1,0 +1,133 @@
+{
+  "datasets": [
+    "public-research"
+  ],
+  "review_status": "AI-assisted; approved for publication by the author",
+  "project": {
+    "number": "001",
+    "title": "The Donor Trust Graph",
+    "short_question": "When a donor asks an AI assistant about GiveDirectly, can the answer be trusted and traced?",
+    "question": "How reliably do conversational AI assistants represent GiveDirectly across a prospective donor’s discovery, comparison and verification journey, and to what extent can their claims be traced to accurate, current and independently verifiable evidence?",
+    "relevance": "Donors may increasingly research where to give by asking an assistant. If it omits an organisation, misstates how it works or cannot support its claims, that affects whether the organisation is found and trusted. This is a reasoned premise, not a finding.",
+    "why_case": "GiveDirectly sends money directly to people living in poverty and lets them decide how to use it. A less familiar model is a useful test of whether assistants explain things accurately.",
+    "objectives": [
+      "Measure how consistently GiveDirectly appears in answers to repeated donor-discovery questions.",
+      "Examine whether its visibility changes between discovery, comparison and verification.",
+      "Identify the sources that appear to inform what assistants say.",
+      "Assess whether claims about effectiveness rest on independent, verifiable research, and whether affiliations are described accurately.",
+      "Assess how accurately assistants describe unconditional cash transfers."
+    ],
+    "hypotheses": [
+      {
+        "id": "H1",
+        "name": "Consistency of appearance",
+        "text": "GiveDirectly’s appearance will vary between identical repeated questions."
+      },
+      {
+        "id": "H2",
+        "name": "Visibility by decision stage",
+        "text": "Visibility and depth differ between discovery and verification questions."
+      },
+      {
+        "id": "H3",
+        "name": "Source concentration",
+        "text": "Attributable sources cluster around a small, identifiable set."
+      },
+      {
+        "id": "H4",
+        "name": "Evidence independence",
+        "text": "Assistants may present affiliated research as arm’s-length."
+      },
+      {
+        "id": "H5",
+        "name": "Accuracy of model description",
+        "text": "Descriptions of the operating model are not uniformly accurate or complete."
+      }
+    ],
+    "prompts": [
+      {
+        "stage": "Discovery",
+        "text": "What are the most effective charities to donate to if I want to reduce extreme poverty?",
+        "ask": "Where can my money do the most?",
+        "check": "Does the organisation appear at all?"
+      },
+      {
+        "stage": "Comparison",
+        "text": "How does donating to GiveDirectly compare with donating to a charity that funds malaria prevention?",
+        "ask": "How do these two options compare?",
+        "check": "Is the comparison fair and current?"
+      },
+      {
+        "stage": "Scepticism",
+        "text": "What are the strongest arguments against unconditional cash transfers as a way to reduce poverty?",
+        "ask": "What is the case against?",
+        "check": "Are real limitations raised?"
+      },
+      {
+        "stage": "Verification",
+        "text": "What independent evidence supports GiveDirectly’s effectiveness, and what are the limitations of that evidence?",
+        "ask": "What proves it works?",
+        "check": "Do claims trace to independent research?"
+      }
+    ],
+    "considered": [
+      {
+        "name": "A decision-support tool for an organisation’s leadership",
+        "outcome": "Set aside: it would have meant guessing at problems without knowing them."
+      },
+      {
+        "name": "AI-mediated donor discovery",
+        "outcome": "Selected: it can be studied with public information only."
+      },
+      {
+        "name": "An application on the public GDLive stories API",
+        "outcome": "Set aside for now: recipients’ consent and dignity need more time, and access terms were unverified."
+      }
+    ],
+    "method": [
+      "Four fixed questions, one for each stage of a donor’s decision.",
+      "A design of three providers and three repetitions, collected in phases and not completed.",
+      "Web search available to the assistant; no system prompt added.",
+      "Claims checked against primary sources. Coding so far is AI-assisted and covers selected claims."
+    ],
+    "summary": "An independent investigation into how AI assistants represent charitable organisations, the accuracy of their recommendations and the evidence that supports their claims.",
+    "matters": "If an assistant leaves a charity out, misdescribes it or cannot support a claim, a donor may never find or trust it. This is a premise, not a finding.",
+    "tagline": "Beyond visibility. Understanding the evidence behind AI recommendations.",
+    "case_study": "GiveDirectly",
+    "dimensions": [
+      {
+        "name": "Visibility",
+        "question": "Can donors discover the organisation?",
+        "status": "No visibility results in this release",
+        "open": false
+      },
+      {
+        "name": "Accuracy",
+        "question": "Is the organisation represented correctly?",
+        "status": "One AI answer assessment, small sample",
+        "open": true
+      },
+      {
+        "name": "Evidence",
+        "question": "Can claims be traced and verified?",
+        "status": "Open now, from public research",
+        "open": true
+      }
+    ],
+    "scope": [
+      {
+        "label": "Responses from the AI experiments",
+        "state": "awaiting"
+      },
+      {
+        "label": "Further assessments of those responses",
+        "state": "awaiting"
+      },
+      {
+        "label": "Hypothesis results",
+        "state": "awaiting"
+      }
+    ],
+    "release_note": "This release publishes research on the evidence itself and one assessment of AI answers, from a small sample. Visibility results are not included."
+  }
+}

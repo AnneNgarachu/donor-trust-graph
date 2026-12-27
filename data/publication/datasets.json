@@ -1,0 +1,47 @@
+{
+  "_note": "Publication registry. Only datasets marked 'cleared' are exported to the web app.",
+  "datasets": [
+    {
+      "id": "public-research",
+      "status": "cleared",
+      "label": "Public primary research",
+      "public_note": "Published papers, registrations and notes, quoted briefly with links.",
+      "basis": "Cleared for publication."
+    },
+    {
+      "id": "project-record",
+      "status": "cleared",
+      "label": "The project's own design record",
+      "public_note": "Questions, protocol, decisions and collection counts. No assistant output.",
+      "basis": "Cleared for publication."
+    },
+    {
+      "id": "assessment-notes",
+      "status": "cleared",
+      "label": "Assessments of AI answers",
+      "public_note": "Approved by the author, item by item.",
+      "basis": "Cleared for publication."
+    },
+    {
+      "id": "experiment-anthropic",
+      "status": "held",
+      "label": "AI experiment material, set A",
+      "public_note": "Awaiting author approval.",
+      "basis": "Awaiting approval."
+    },
+    {
+      "id": "experiment-google",
+      "status": "excluded",
+      "label": "AI experiment material, set B",
+      "public_note": "Awaiting provider permission.",
+      "basis": "Excluded while permission is unresolved."
+    },
+    {
+      "id": "experiment-openai",
+      "status": "not-collected",
+      "label": "AI experiment material, set C",
+      "public_note": "Not collected.",
+      "basis": "Not collected."
+    }
+  ]
+}

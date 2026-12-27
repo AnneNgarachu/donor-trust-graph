@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import lab from '../data/lab.json';
+
+interface Props { title: string; description: string; current?: string }
+const { title, description, current } = Astro.props;
+const project = '/donor-trust-graph';
+const nav = [
+  { key: 'overview', label: 'Overview', href: project },
+  { key: 'evidence', label: 'Evidence Explorer', href: `${project}/evidence/one-study` },
+  ...(lab.items.length ? [{ key: 'experiments', label: 'Experiment Lab', href: `${project}/experiments` }] : []),
+  { key: 'findings', label: 'Strategic Findings', href: `${project}/findings` },
+  { key: 'method', label: 'Methodology', href: `${project}/method` },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <rect width="26" height="26" rx="7" fill="#131722" />
+            <path d="M7 8h5M7 13h5M7 18h5M12 8l5 5-5 5M12 13h5" stroke="#fff" stroke-width="1.6" fill="none" />
+            <circle cx="18.5" cy="13" r="3" fill="#e8702a" />
+          </svg>
+          Beyond the Brief
+          {current && <span class="brand-project">The Donor Trust Graph</span>}
+        </a>
+        <nav aria-label="Project">
+          <ul class="nav">
+            {nav.map((item) => (
+              <li><a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>An independent research project by Anne Wanjiru Ngarachu. Not commissioned, requested or endorsed by GiveDirectly or any organisation named here.</p>
+        <p>Exploratory release, AI-assisted.</p>
+      </div>
+    </footer>
+  </body>
+</html>

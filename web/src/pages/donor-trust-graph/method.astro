@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import Clearance from '../../components/Clearance.astro';
+import data from '../../data/method.json';
+import project from '../../data/project.json';
+const p = project.project;
+const sections = [
+  ['objectives', 'Question and objectives'],
+  ['hypotheses', 'Research hypotheses'],
+  ['protocol', 'Design and actual collection'],
+  ['process', 'How the research developed'],
+  ['verification', 'Evidence verification'],
+  ['review', 'AI assistance and review'],
+  ['limits', 'Limitations'],
+  ['governance', 'Data and publication'],
+  ['decisions', 'Decisions and changes'],
+  ['roadmap', 'What comes next'],
+];
+---
+<Base title="Methodology · The Donor Trust Graph" description="Objectives, protocol, verification, limitations, governance and roadmap." current="method">
+  <div class="wrap layout">
+    <header>
+      <p class="kicker">Methodology and transparency</p>
+      <h1>How this was studied, and what it cannot show</h1>
+    </header>
+
+    <nav aria-label="On this page">
+      <ul>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    <div class="body">
+      <section id="objectives">
+        <h2>Question and objectives</h2>
+        <p class="lede">{p.question}</p>
+        <p>{p.relevance}</p>
+        <ol>{p.objectives.map((o) => <li>{o}</li>)}</ol>
+      </section>
+
+      <section id="hypotheses">
+        <h2>Research hypotheses</h2>
+        <p>Written before collection. None is reported as supported or rejected.</p>
+        <ul>{p.hypotheses.map((h) => <li><strong>{h.id}. {h.name}.</strong> {h.text}</li>)}</ul>
+      </section>
+
+      <section id="protocol">
+        <h2>Design and actual collection</h2>
+        <h3>Planned design</h3>
+        <ul>{data.protocol.map((x) => <li>{x}</li>)}</ul>
+        <h3>What was actually collected</h3>
+        <ul>{data.actual.map((x) => <li>{x}</li>)}</ul>
+        <details class="panel-details">
+          <summary>The four questions, word for word</summary>
+          <div><ul>{p.prompts.map((q) => <li><strong>{q.stage}.</strong> {q.text}</li>)}</ul></div>
+        </details>
+      </section>
+
+      <section id="process">
+        <h2>How the research developed</h2>
+        <p>The work did not run in a straight line.</p>
+        {data.process.map((stage) => (
+          <details class="panel-details">
+            <summary>{stage.title}</summary>
+            <div><ul>{stage.points.map((x) => <li>{x}</li>)}</ul></div>
+          </details>
+        ))}
+      </section>
+
+      <section id="verification">
+        <h2>Evidence verification</h2>
+        <p>Each claim is checked against primary sources with four questions.</p>
+        <ol>{data.verification.map((x) => <li>{x}</li>)}</ol>
+      </section>
+
+      <section id="review">
+        <h2>AI assistance and author review</h2>
+        <ul>{data.coding.map((x) => <li>{x}</li>)}</ul>
+      </section>
+
+      <section id="limits">
+        <h2>Limitations</h2>
+        <ul>{data.limitations.map((x) => <li>{x}</li>)}</ul>
+        <h3>By provider</h3>
+        <dl>{data.providers.map((x) => <div><dt>{x.name}</dt><dd>{x.note}</dd></div>)}</dl>
+      </section>
+
+      <section id="governance">
+        <h2>Data governance and publication</h2>
+        <ul>{data.governance.map((x) => <li>{x}</li>)}</ul>
+        <Clearance />
+      </section>
+
+      <section id="decisions">
+        <h2>Research decisions and changes</h2>
+        <dl>{data.decisions.map((x) => <div><dt><time datetime={x.date}>{x.date}</time></dt><dd>{x.text}</dd></div>)}</dl>
+        <details class="panel-details">
+          <summary>Other ideas considered first</summary>
+          <div><ul>{p.considered.map((c) => <li><strong>{c.name}.</strong> {c.outcome}</li>)}</ul></div>
+        </details>
+      </section>
+
+      <section id="roadmap">
+        <h2>What comes next</h2>
+        <ol>{data.roadmap.map((x) => <li>{x}</li>)}</ol>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout { display: grid; gap: 0 3rem; padding-block: 2rem 3rem; }
+  header { grid-column: 1 / -1; }
+  nav ul { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9rem; }
+  nav a { display: inline-block; padding-block: 0.3rem; }
+  @media (min-width: 62rem) {
+    .layout { grid-template-columns: 14rem minmax(0, 48rem); }
+    nav ul { position: sticky; top: 1.5rem; flex-direction: column; }
+  }
+  .body > section { border-top: 1px solid var(--line); padding-block: 1.75rem 1rem; scroll-margin-top: 1rem; }
+  li { margin-bottom: 0.35rem; }
+  dl { margin: 0 0 1rem; }
+  dl div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.25rem 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  @media (max-width: 30rem) { dl div { grid-template-columns: 1fr; } }
+</style>

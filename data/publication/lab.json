@@ -1,0 +1,58 @@
+{
+  "datasets": [
+    "project-record"
+  ],
+  "review_status": "AI-assisted assessment, approved for publication by the author. The author has not personally reviewed every raw response.",
+  "items": [
+    {
+      "id": "current-status",
+      "dataset": "assessment-notes",
+      "release": "approved",
+      "stages": [
+        "Discovery",
+        "Comparison",
+        "Verification"
+      ],
+      "issue": "Is GiveDirectly currently a GiveWell Top Charity?",
+      "facts": [
+        "GiveWell changed its Top Charity criteria in August 2022 and GiveDirectly left the list.",
+        "GiveWell's impact page, updated August 2026, names four Top Charities and GiveDirectly is not among them.",
+        "The change was to the criteria. It was not presented as a negative verdict on GiveDirectly."
+      ],
+      "references": [
+        {
+          "id": "givewell-2022",
+          "title": "GiveWell (2022), Changes to our top charity criteria",
+          "url": "https://blog.givewell.org/2022/08/17/changes-to-top-charity-criteria/"
+        },
+        {
+          "id": "givewell-impact",
+          "title": "GiveWell, impact page (updated August 2026)",
+          "url": "https://www.givewell.org/about/impact"
+        }
+      ],
+      "observed": "Each response listed below presented GiveDirectly as a current Top Charity. A formal response to the discovery question called it a past Top Charity, while also describing it as still recommended in some form.",
+      "assessment": "Outdated status presented as current.",
+      "limitations": "Single responses from one model. Exploratory and formal records used different record formats and are not repetitions of one setup. No error rate, significance or comparison between providers can be inferred, and a consumer app may answer differently. The answers were coded with an AI tool made by Anthropic, the provider assessed.",
+      "implication": "A donor comparing charities could act on a status that changed four years earlier.",
+      "model": "Anthropic claude-sonnet-5, queried through the API on 24 December 2026",
+      "records": [
+        {
+          "batch": "Exploratory",
+          "question": "Discovery",
+          "completion": "Not recorded"
+        },
+        {
+          "batch": "Exploratory",
+          "question": "Comparison",
+          "completion": "Not recorded"
+        },
+        {
+          "batch": "Formal",
+          "question": "Verification",
+          "completion": "Cut off at the output limit"
+        }
+      ]
+    }
+  ]
+}

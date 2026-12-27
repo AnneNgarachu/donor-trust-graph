@@ -1,0 +1,141 @@
+{
+  "datasets": [
+    "project-record"
+  ],
+  "review_status": "AI-assisted; approved for publication by the author",
+  "protocol": [
+    "Four fixed questions, one for each stage of a donor's decision, sent word for word.",
+    "Each call is a single, fresh conversation with no custom system prompt and provider-default sampling.",
+    "Web search is available to the assistant but not forced.",
+    "Designed for three providers and three repetitions. Collection was phased and the design has not been completed.",
+    "Raw responses and their metadata are kept unmodified."
+  ],
+  "verification": [
+    "Does the named source exist?",
+    "Does it say what the answer says it says?",
+    "Is its independence from the organisation described accurately? A disclosed affiliation, or silence about it, is not counted as an error on its own.",
+    "Where a figure is quoted, which version of the source does it come from?"
+  ],
+  "coding": [
+    "The protocol planned coding by one person without AI. In practice the coding so far is AI-assisted and covers selected claims.",
+    "The author approved one assessment for publication and has not personally reviewed every raw response or original source. Hypothesis classifications remain provisional.",
+    "The AI tool used for coding and for building this site is made by Anthropic, one of the providers studied. That is a conflict of interest for any judgement about Anthropic's responses."
+  ],
+  "providers": [
+    {
+      "name": "Provider A",
+      "note": "One assessment is published, describing answers without reproducing them. Raw responses and other assessments are held. The stored responses carry no claim-by-claim citations."
+    },
+    {
+      "name": "Provider B",
+      "note": "Responses and anything derived from them are excluded while permission from the provider is unresolved."
+    },
+    {
+      "name": "Provider C",
+      "note": "Not collected, so there is no three-way comparison."
+    },
+    {
+      "name": "Across providers",
+      "note": "Search limits differ between providers, collection dates may differ, and calls through an API may not behave like the consumer app."
+    }
+  ],
+  "limitations": [
+    "One or a few responses per question cannot show how consistent an assistant is.",
+    "A single coder, with no second-coder check.",
+    "English-language questions from one point in time (December 2026).",
+    "No donor behaviour, fundraising result or business outcome has been measured.",
+    "The evidence journey covers one trial. It is not a review of the cash transfer literature."
+  ],
+  "governance": [
+    "Only datasets marked as cleared can be exported to this site.",
+    "The build refuses to import research folders and fails if restricted markers or passages from held responses appear.",
+    "Public research is quoted briefly, with a link to the source."
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-23",
+      "text": "The Donor Trust Graph selected, and centred on whether claims can be traced to independent evidence."
+    },
+    {
+      "date": "2026-12-24",
+      "text": "An affiliation is described as an organisational affiliation, not a conflict of interest."
+    },
+    {
+      "date": "2026-12-24",
+      "text": "A flaw in our own capture code, which discarded citation detail, was found and corrected for later responses."
+    },
+    {
+      "date": "2026-12-27",
+      "text": "Further processing of one provider's responses suspended and its material excluded."
+    },
+    {
+      "date": "2026-12-27",
+      "text": "The first visual design was rejected and the site redesigned around the evidence."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "Results from the AI assistants held back from the first release until they are approved for publication."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "Central question reworded after collection to cover accuracy and currency of evidence; hypotheses unchanged."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "One assessment of AI answers, on evaluator status, approved for publication. A second assessment is held."
+    }
+  ],
+  "roadmap": [
+    "Author review of the remaining coded judgements.",
+    "Resolve permission to publish experiment material.",
+    "Publish further assessments of AI answers only once approved.",
+    "Controlled repetitions, only with separate approval, to test consistency.",
+    "A second coder or a written coding rubric before firmer conclusions."
+  ],
+  "actual": [
+    "Anthropic and Google were queried. OpenAI was not, so the three-provider design was not completed and no comparison between providers is made.",
+    "For Anthropic there is one exploratory and one formal response per question. They used different record formats, so they are not repetitions of one setup. Two single test calls are kept outside the dataset.",
+    "Several formal Anthropic responses were cut off at the output limit. Exploratory records do not say whether they were.",
+    "The formal Anthropic responses used a default search setting that dropped sentence-level citations. The correction was tested on one call and no dataset record was collected with it.",
+    "Google material is excluded from publication and is not described."
+  ],
+  "process": [
+    {
+      "title": "Choosing the question",
+      "points": [
+        "Three directions were considered. AI-mediated donor discovery was selected because it can be studied with public information only.",
+        "The focus moved from whether assistants mention an organisation to whether what they say can be traced to independent evidence.",
+        "The central question was reworded on 28 December, after collection, to include accuracy and currency. The hypotheses were not changed."
+      ]
+    },
+    {
+      "title": "Assumptions that did not hold",
+      "points": [
+        "An author's link to GiveDirectly was first called an undisclosed conflict of interest. It is a disclosed organisational affiliation.",
+        "The planned token use was wrong by more than an order of magnitude for one provider.",
+        "A draft assumed a 2026 correction had changed the expenditure multiplier. It had not."
+      ]
+    },
+    {
+      "title": "What broke, and what was corrected",
+      "points": [
+        "Redirect handling in the hardened citation resolver passed mocked tests but failed in the first live batch.",
+        "Our parsers were discarding sentence-level citation detail.",
+        "A search setting removed citations from one provider's formal responses. The fix was tested on one call. Truncated answers had a separate cause and remain unfixed."
+      ]
+    },
+    {
+      "title": "What remains inconclusive",
+      "points": [
+        "No hypothesis is reported as supported or rejected.",
+        "H2 has a design flaw: the verification question names the organisation, which confounds any difference in depth."
+      ]
+    },
+    {
+      "title": "From research to product",
+      "points": [
+        "The first interface read like a report. It was rebuilt around an evidence map that a visitor can explore."
+      ]
+    }
+  ]
+}

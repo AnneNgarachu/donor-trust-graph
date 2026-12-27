@@ -1,0 +1,7 @@
+---
+import clearance from '../data/clearance.json';
+---
+<div class="clearance">
+  <p><strong>Not in this release.</strong> Raw responses and other material from the AI experiments are not published.</p>
+  <p>{clearance.pending.map((d) => `${d.label}: ${d.note.toLowerCase()}`).join(' ')}</p>
+</div>
