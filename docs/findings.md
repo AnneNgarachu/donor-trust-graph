@@ -3,6 +3,7 @@
 Observations from public research, with proposals. Implications, actions, owners and measures
 are judgement. These are proposed interventions: GiveDirectly's existing internal systems have not been assessed.
 No donor behaviour or business result has been measured. AI-assisted; approved for publication by the author.
+Approval does not mean the author has personally reviewed every raw response or original source.
 
 ## 1. Keep organisational positioning current
 

@@ -22,7 +22,7 @@ This first release publishes research on **the evidence itself**: how five publi
 
 It also publishes **one assessment of AI answers**: three responses from one model (Anthropic claude-sonnet-5) gave an outdated evaluator status as current. This is a small sample and supports no error rate or comparison between providers. Raw responses are not part of this repository, and other assessments are not published.
 
-Content is AI-assisted and marked as pending author review.
+Content is AI-assisted. "Approved for publication by the author" means the author agreed to release it; it does not mean the author has personally reviewed every raw response or original source. That review is still pending, and hypothesis classifications remain provisional.
 
 ## Run it
 
